@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "id": "case_1",
+      "name": "Project1_Weather_Routing benchmark",
+      "description": "12-day baseline, Beaufort 6 versus weather-routed Beaufort 3–4.",
+      "plan": {
+        "distance_nm": 3888,
+        "speed_kn": 13.5,
+        "daily_burn_mt": 24.3333333333,
+        "bunker_rob_mt": 450,
+        "safety_reserve_mt": 60,
+        "fuel_type": "VLSFO",
+        "fuel_price_usd_mt": 600,
+        "eua_price_eur_t": 86,
+        "ets_scope_pct": 100,
+        "ets_surrender_factor": 1,
+        "weather_extra_nm": 65,
+        "weather_speed_kn": 12.8,
+        "slow_speed_kn": 12.8,
+        "baseline_beaufort": 6,
+        "alternative_beaufort": "3–4",
+        "alternative_target_fuel_mt": 268
+      },
+      "weather": {"wind_speed_kn": 25, "wave_height_m": 4.0, "beaufort": 6},
+      "track": [[4.9, 52.4], [-5.0, 48.0], [-20.0, 35.0], [-35.0, 15.0], [-45.0, -5.0], [-46.6, -23.0]],
+      "alternative_track": [[4.9, 52.4], [-5.0, 48.0], [-20.5, 35.0], [-36.0, 14.0], [-46.0, -6.0], [-46.6, -23.0]]
+    },
+    {
+      "id": "case_2",
+      "name": "Heavy weather and tight bunker ROB",
+      "description": "Severe weather exposure and limited fuel margin force an ETA versus reserve trade-off.",
+      "plan": {
+        "distance_nm": 2200,
+        "speed_kn": 13.5,
+        "daily_burn_mt": 30,
+        "bunker_rob_mt": 145,
+        "safety_reserve_mt": 35,
+        "fuel_type": "VLSFO",
+        "fuel_price_usd_mt": 620,
+        "eua_price_eur_t": 86,
+        "ets_scope_pct": 50,
+        "weather_extra_nm": 80,
+        "weather_speed_kn": 10.5,
+        "slow_speed_kn": 11.5
+      },
+      "weather": {"wind_speed_kn": 42, "wave_height_m": 7.2, "beaufort": 9},
+      "track": [[-9.1, 38.7], [-20.0, 35.0], [-35.0, 30.0]],
+      "alternative_track": [[-9.1, 38.7], [-19.0, 32.0], [-35.0, 30.0]]
+    },
+    {
+      "id": "case_3",
+      "name": "Suez versus Cape of Good Hope",
+      "description": "Compare a Suez routing with a Cape diversion that excludes the Suez passage.",
+      "plan": {
+        "distance_nm": 8480,
+        "speed_kn": 13,
+        "daily_burn_mt": 26,
+        "bunker_rob_mt": 900,
+        "safety_reserve_mt": 75,
+        "fuel_type": "VLSFO",
+        "fuel_price_usd_mt": 600,
+        "eua_price_eur_t": 86,
+        "ets_scope_pct": 50,
+        "slow_speed_kn": 12
+      },
+      "route_request": {"start": [4.9, 52.4], "end": [103.8, 1.3], "restrictions": ["suez"], "via_waypoint": [18.0, -35.0]},
+      "track": [[4.9, 52.4], [25.0, 35.0], [32.0, 30.0], [45.0, 15.0], [70.0, 4.0], [103.8, 1.3]],
+      "alternative_track": [[4.9, 52.4], [-5.0, 35.0], [-3.0, 0.0], [18.0, -34.0], [40.0, -35.0], [70.0, -20.0], [103.8, 1.3]]
+    }
+  ]
+}

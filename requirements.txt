@@ -1,0 +1,14 @@
+# Streamlit application and UI components
+streamlit
+streamlit-folium
+folium
+plotly
+pandas
+
+# Routing and Open-Meteo lookups
+searoute
+requests
+
+# Structured review validation and optional OpenAI review
+pydantic
+openai
