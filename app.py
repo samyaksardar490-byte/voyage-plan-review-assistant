@@ -552,7 +552,11 @@ else:
             st.stop()
     calculated_nm = map_alternative_route["distance_nm"]
     st.sidebar.caption(f"Calculated route: {calculated_nm:,.1f} NM")
-    planned_nm = st.sidebar.number_input("Planned distance override (NM)", min_value=0.0, value=float(calculated_nm), step=10.0, key="custom_distance")
+    route_signature = json.dumps([route_start, route_end, custom_via, sorted(restrictions)], separators=(",", ":"))
+    route_specific_distance_key = "custom_distance_" + str(abs(hash(route_signature)))
+    planned_nm = st.sidebar.number_input("Planned distance override (NM)", min_value=0.0,
+                                         value=float(calculated_nm), step=10.0,
+                                         key=route_specific_distance_key)
     speed = st.sidebar.number_input("Vessel speed (kn)", 1.0, 40.0, 13.5, .1, key="custom_speed")
     reference_speed = st.sidebar.number_input("Reference speed (kn)", 1.0, 40.0, 13.5, .1, key="custom_reference_speed")
     daily_burn = st.sidebar.number_input("Reference daily fuel burn (MT/day)", 0.0, 500.0, 24.3, .1, key="custom_daily_burn")
