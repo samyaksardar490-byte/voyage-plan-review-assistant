@@ -760,17 +760,17 @@ display_names = {"rank": "Rank", "name": "Route", "distance_nm": "Distance NM", 
 rank_view = ranking_frame[display_cols].rename(columns=display_names)
 def mark_route_winners(row: pd.Series) -> list[str]:
     if row.get("Recommended", False):
-        return ["background-color: #d8f2e8; font-weight: 600"] * len(row)
+        return ["background-color: #d8f2e8; color: #17212b; font-weight: 600"] * len(row)
     if row.get("Most Economic", False):
-        return ["background-color: #e7eefb"] * len(row)
+        return ["background-color: #e7eefb; color: #17212b"] * len(row)
     if row.get("Shortest", False):
-        return ["background-color: #fff1dc"] * len(row)
+        return ["background-color: #fff1dc; color: #17212b"] * len(row)
     return [""] * len(row)
 
 st.dataframe(rank_view.style.apply(mark_route_winners, axis=1)
                          .set_properties(subset=["Total Cost $", "Cost / NM $", "Fuel MT", "EU ETS $",
                                                  "Hire $", "Tolls $", "Distance NM", "Sea Days"],
-                                         **{"background-color": "#f2f7f5"})
+                                         **{"background-color": "#f2f7f5", "color": "#17212b"})
                          .format({"Distance NM": "{:,.1f}", "Sea Days": "{:,.2f}",
                                      "Speed kn": "{:.2f}", "Fuel MT": "{:,.2f}",
                                      "EU ETS $": "${:,.0f}", "Hire $": "${:,.0f}",
